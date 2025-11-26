@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영단어 마스터 100</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Animation Utilities */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .zoom-in {
+            animation: zoomIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-bold text-xl text-indigo-600 cursor-pointer" onclick="app.setTab('home')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>영단어 마스터 100</span>
+            </div>
+            <nav class="flex gap-2" id="nav-buttons">
+                <!-- Nav buttons will be injected here -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 max-w-4xl mx-auto w-full p-4">
+        <!-- Views will be injected here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm">
+        <p>© 2025 English Vocabulary Master. 총 100단어 수록.</p>
+    </footer>
+
+    <script>
+        // --- Data ---
+        const wordData = [
+            { id: 1, word: "happy", meaning: "행복한", category: "감정" },
+            { id: 2, word: "delighted", meaning: "기쁜", category: "감정" },
+            { id: 3, word: "satisfied", meaning: "만족한", category: "감정" },
+            { id: 4, word: "amazed", meaning: "놀라운", category: "감정" },
+            { id: 5, word: "proud", meaning: "자랑스러운", category: "감정" },
+            { id: 6, word: "confident", meaning: "자신있는", category: "감정" },
+            { id: 7, word: "healthy", meaning: "건강한", category: "감정" },
+            { id: 8, word: "sick", meaning: "아픈", category: "감정" },
+            { id: 9, word: "interested", meaning: "흥미로운", category: "감정" },
+            { id: 10, word: "excited", meaning: "흥분한", category: "감정" },
+            { id: 11, word: "jealous", meaning: "안심된다", category: "감정" },
+            { id: 12, word: "annoyed", meaning: "짜증나는", category: "감정" },
+            { id: 13, word: "angry", meaning: "화난", category: "감정" },
+            { id: 14, word: "worried", meaning: "걱정하는", category: "감정" },
+            { id: 15, word: "embarrassing", meaning: "난처한", category: "감정" },
+            { id: 16, word: "lonely", meaning: "외로운", category: "감정" },
+            { id: 17, word: "afraid", meaning: "무서운", category: "감정" },
+            { id: 18, word: "scared", meaning: "겁나는", category: "감정" },
+            { id: 19, word: "disappointed", meaning: "실망한", category: "감정" },
+            { id: 20, word: "hungry", meaning: "배고픈", category: "상태" },
+            { id: 21, word: "sleepy", meaning: "졸린", category: "상태" },
+            { id: 22, word: "thirsty", meaning: "목마른", category: "상태" },
+            { id: 23, word: "full", meaning: "배부른", category: "상태" },
+            { id: 24, word: "tired", meaning: "피곤한", category: "상태" },
+            { id: 25, word: "exhausted", meaning: "지친", category: "상태" },
+            { id: 26, word: "honest", meaning: "정직한", category: "성격" },
+            { id: 27, word: "cautious", meaning: "신중한", category: "성격" },
+            { id: 28, word: "Positive", meaning: "긍정적인", category: "성격" },
+            { id: 29, word: "negative", meaning: "부정적인", category: "성격" },
+            { id: 30, word: "serious", meaning: "진지한", category: "성격" },
+            { id: 31, word: "fun", meaning: "즐거운", category: "성격" },
+            { id: 32, word: "funny", meaning: "웃긴", category: "성격" },
+            { id: 33, word: "quiet", meaning: "조용한", category: "성격" },
+            { id: 34, word: "shy", meaning: "수줍은", category: "성격" },
+            { id: 35, word: "introverted", meaning: "내향적인", category: "성격" },
+            { id: 36, word: "extroverted", meaning: "외향적인", category: "성격" },
+            { id: 37, word: "humorous", meaning: "유머러스한", category: "성격" },
+            { id: 38, word: "Brave", meaning: "용감한", category: "성격" },
+            { id: 39, word: "cruel", meaning: "잔인한", category: "성격" },
+            { id: 40, word: "furious", meaning: "호기심많은", category: "성격" },
+            { id: 41, word: "diligent", meaning: "부지런한", category: "성격" },
+            { id: 42, word: "Lazy", meaning: "게으른", category: "성격" },
+            { id: 43, word: "polite", meaning: "예의바른", category: "성격" },
+            { id: 44, word: "kind", meaning: "친절한", category: "성격" },
+            { id: 45, word: "Rude", meaning: "무례한", category: "성격" },
+            { id: 46, word: "selfish", meaning: "이기적인", category: "성격" },
+            { id: 47, word: "arrogant", meaning: "거만한", category: "성격" },
+            { id: 48, word: "stubborn", meaning: "고집센", category: "성격" },
+            { id: 49, word: "sensitive", meaning: "민감한", category: "성격" },
+            { id: 50, word: "Smart", meaning: "똑똑한", category: "성격" },
+            { id: 51, word: "clever", meaning: "영리한", category: "성격" },
+            { id: 52, word: "wise", meaning: "현명한", category: "성격" },
+            { id: 53, word: "foolish", meaning: "어리석은", category: "성격" },
+            { id: 54, word: "thought", meaning: "사려 깊은", category: "성격" },
+            { id: 55, word: "tall", meaning: "키가 큰", category: "외모" },
+            { id: 56, word: "short", meaning: "키가 작은", category: "외모" },
+            { id: 57, word: "cute", meaning: "귀여운", category: "외모" },
+            { id: 58, word: "pretty", meaning: "예쁜", category: "외모" },
+            { id: 59, word: "beautiful", meaning: "아름다운", category: "외모" },
+            { id: 60, word: "handsome", meaning: "잘생긴", category: "외모" },
+            { id: 61, word: "ugly", meaning: "못생긴", category: "외모" },
+            { id: 62, word: "sunny", meaning: "화창한", category: "날씨" },
+            { id: 63, word: "cloudy", meaning: "흐린", category: "날씨" },
+            { id: 64, word: "windy", meaning: "바람부는", category: "날씨" },
+            { id: 65, word: "Dusty", meaning: "미세먼지가 많은", category: "날씨" },
+            { id: 66, word: "foggy", meaning: "안개낀", category: "날씨" },
+            { id: 67, word: "rainy", meaning: "비오는", category: "날씨" },
+            { id: 68, word: "snowy", meaning: "눈오는", category: "날씨" },
+            { id: 69, word: "cold", meaning: "추운", category: "날씨" },
+            { id: 70, word: "hot", meaning: "더운", category: "날씨" },
+            { id: 71, word: "warm", meaning: "따뜻한", category: "날씨" },
+            { id: 72, word: "cool", meaning: "시원한", category: "날씨" },
+            { id: 73, word: "humid", meaning: "습한", category: "날씨" },
+            { id: 74, word: "dried", meaning: "건조한", category: "날씨" },
+            { id: 75, word: "spicy", meaning: "매운", category: "맛" },
+            { id: 76, word: "Sweet", meaning: "달콤한", category: "맛" },
+            { id: 77, word: "salty", meaning: "짠", category: "맛" },
+            { id: 78, word: "bland", meaning: "싱거운", category: "맛" },
+            { id: 79, word: "oily", meaning: "기름진", category: "맛" },
+            { id: 80, word: "strong", meaning: "강한", category: "기타" },
+            { id: 81, word: "weak", meaning: "약한", category: "기타" },
+            { id: 82, word: "heavy", meaning: "무거운", category: "기타" },
+            { id: 83, word: "light", meaning: "가벼운", category: "기타" },
+            { id: 84, word: "ready", meaning: "준비된", category: "기타" },
+            { id: 85, "word": "high", "meaning": "높은", "category": "기타" },
+            { id: 86, "word": "low", "meaning": "낮은", "category": "기타" },
+            { id: 87, "word": "thick", "meaning": "두꺼운", "category": "기타" },
+            { id: 88, "word": "thin", "meaning": "얇은", "category": "기타" },
+            { id: 89, "word": "expensive", "meaning": "비싼", "category": "기타" },
+            { id: 90, "word": "cheap", "meaning": "싼", "category": "기타" },
+            { id: 91, "word": "far", "meaning": "먼", "category": "기타" },
+            { id: 92, "word": "near", "meaning": "가까운", "category": "기타" },
+            { id: 93, "word": "tight", "meaning": "꽉끼는", "category": "기타" },
+            { id: 94, "word": "correct", "meaning": "맞는", "category": "기타" },
+            { id: 95, "word": "right", "meaning": "맞는", "category": "기타" },
+            { id: 96, "word": "wrong", "meaning": "틀린", "category": "기타" },
+            { id: 97, "word": "new", "meaning": "새로운", "category": "기타" },
+            { id: 98, "word": "old", "meaning": "낡은", "category": "기타" },
+            { id: 99, "word": "rich", "meaning": "부유한", "category": "기타" },
+            { id: 100, "word": "poor", "meaning": "가난한", "category": "기타" }
+        ];
+
+        const categories = ["전체", "감정", "상태", "성격", "외모", "날씨", "맛", "기타"];
+
+        // --- Icons (SVG Strings) ---
+        const icons = {
+            layers: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+            brain: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.97-1.364"/><path d="M18 18a4 4 0 0 0 1.97-1.364"/></svg>`,
+            search: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+            bookOpen: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+            chevronLeft: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+            chevronRight: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+            refreshCw: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 18"/></svg>`,
+            trophy: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`
+        };
+
+        // --- Application State ---
+        const appState = {
+            activeTab: 'home',
+            selectedCategory: '전체',
+            flashcard: {
+                currentIndex: 0,
+                isFlipped: false
+            },
+            quiz: {
+                currentQuestionIdx: 0,
+                score: 0,
+                quizWords: [],
+                options: [],
+                selectedOption: null,
+                isFinished: false
+            },
+            list: {
+                searchTerm: ''
+            }
+        };
+
+        // --- Core Application Logic ---
+        const app = {
+            init() {
+                this.renderNav();
+                this.renderMain();
+            },
+
+            // Navigation
+            setTab(tab) {
+                appState.activeTab = tab;
+                // Reset states when entering new tab
+                if (tab === 'flashcard') {
+                    appState.flashcard.currentIndex = 0;
+                    appState.flashcard.isFlipped = false;
+                }
+                if (tab === 'quiz') {
+                    this.initQuiz();
+                }
+                this.renderNav();
+                this.renderMain();
+            },
+
+            setCategory(category) {
+                appState.selectedCategory = category;
+                this.renderMain();
+            },
+
+            startMode(mode, category) {
+                appState.selectedCategory = category;
+                this.setTab(mode);
+            },
+
+            // Flashcard Logic
+            nextFlashcard() {
+                appState.flashcard.isFlipped = false;
+                this.renderMain(); // Re-render to unflip first
+                setTimeout(() => {
+                    const filtered = this.getFilteredWords();
+                    appState.flashcard.currentIndex = (appState.flashcard.currentIndex + 1) % filtered.length;
+                    this.renderMain();
+                }, 200);
+            },
+
+            prevFlashcard() {
+                appState.flashcard.isFlipped = false;
+                this.renderMain();
+                setTimeout(() => {
+                    const filtered = this.getFilteredWords();
+                    appState.flashcard.currentIndex = (appState.flashcard.currentIndex - 1 + filtered.length) % filtered.length;
+                    this.renderMain();
+                }, 200);
+            },
+
+            toggleFlip() {
+                appState.flashcard.isFlipped = !appState.flashcard.isFlipped;
+                this.renderMain();
+            },
+
+            // Quiz Logic
+            initQuiz() {
+                const filtered = this.getFilteredWords();
+                appState.quiz.quizWords = [...filtered].sort(() => 0.5 - Math.random());
+                appState.quiz.currentQuestionIdx = 0;
+                appState.quiz.score = 0;
+                appState.quiz.isFinished = false;
+                appState.quiz.selectedOption = null;
+                this.generateQuizOptions();
+            },
+
+            generateQuizOptions() {
+                const { quizWords, currentQuestionIdx } = appState.quiz;
+                if (quizWords.length === 0) return;
+
+                const correctWord = quizWords[currentQuestionIdx];
+                const wrongOptions = wordData
+                    .filter(w => w.id !== correctWord.id)
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3)
+                    .map(w => w.meaning);
+                
+                appState.quiz.options = [...wrongOptions, correctWord.meaning].sort(() => 0.5 - Math.random());
+                appState.quiz.selectedOption = null;
+            },
+
+            handleQuizAnswer(option) {
+                if (appState.quiz.selectedOption) return; // Prevent double click
+                
+                appState.quiz.selectedOption = option;
+                const correctWord = appState.quiz.quizWords[appState.quiz.currentQuestionIdx];
+                
+                if (option === correctWord.meaning) {
+                    appState.quiz.score++;
+                }
+
+                this.renderMain(); // Update UI to show result
+
+                setTimeout(() => {
+                    if (appState.quiz.currentQuestionIdx < appState.quiz.quizWords.length - 1) {
+                        appState.quiz.currentQuestionIdx++;
+                        this.generateQuizOptions();
+                    } else {
+                        appState.quiz.isFinished = true;
+                    }
+                    this.renderMain();
+                }, 1200);
+            },
+
+            // List Logic
+            setSearchTerm(term) {
+                appState.list.searchTerm = term;
+                this.renderMain();
+            },
+
+            // Helper
+            getFilteredWords() {
+                return appState.selectedCategory === "전체" 
+                    ? wordData 
+                    : wordData.filter(item => item.category === appState.selectedCategory);
+            },
+
+            // --- Rendering ---
+            renderNav() {
+                const navContainer = document.getElementById('nav-buttons');
+                const tabs = [
+                    { id: 'flashcard', label: '암기카드', icon: icons.layers },
+                    { id: 'quiz', label: '퀴즈', icon: icons.brain },
+                    { id: 'list', label: '목록', icon: icons.search }
+                ];
+
+                navContainer.innerHTML = tabs.map(tab => `
+                    <button 
+                        onclick="app.setTab('${tab.id}')"
+                        class="flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-sm font-medium
+                        ${appState.activeTab === tab.id 
+                            ? 'bg-indigo-100 text-indigo-700' 
+                            : 'text-slate-600 hover:bg-slate-100'}"
+                    >
+                        <span class="w-4 h-4 block">${tab.icon}</span>
+                        <span class="hidden sm:inline">${tab.label}</span>
+                    </button>
+                `).join('');
+            },
+
+            renderMain() {
+                const mainContainer = document.getElementById('main-content');
+                mainContainer.innerHTML = '';
+
+                switch (appState.activeTab) {
+                    case 'home':
+                        mainContainer.innerHTML = this.getHomeHTML();
+                        break;
+                    case 'flashcard':
+                        mainContainer.innerHTML = this.getFlashcardHTML();
+                        break;
+                    case 'quiz':
+                        mainContainer.innerHTML = this.getQuizHTML();
+                        break;
+                    case 'list':
+                        mainContainer.innerHTML = this.getListHTML();
+                        // Add event listener for search input after render
+                        const searchInput = document.getElementById('search-input');
+                        if(searchInput) {
+                            searchInput.focus();
+                            searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+                        }
+                        break;
+                }
+            },
+
+            // HTML Generators
+            getHomeHTML() {
+                const categoryButtons = categories.filter(c => c !== '전체').map(cat => `
+                    <button onclick="app.setCategory('${cat}'); app.setTab('list')"
+                        class="p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all text-slate-600 font-medium text-sm">
+                        ${cat}
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="space-y-8 fade-in">
+                        <div class="text-center py-10 space-y-4">
+                            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">영단어 100개 완벽 정복!</h1>
+                            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                                감정, 성격, 날씨 등 다양한 주제의 필수 영단어를<br class="sm:hidden"/> 카드와 퀴즈로 재미있게 학습해보세요.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div onclick="app.startMode('flashcard', '전체')" class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between h-64 transform transition hover:scale-[1.02] cursor-pointer">
+                                <div>
+                                    <div class="bg-white/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                                        <span class="text-white w-6 h-6">${icons.layers}</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-2">플래시카드 학습</h3>
+                                    <p class="text-indigo-100">앞면은 영어, 뒷면은 한글.<br/>카드를 뒤집으며 단어를 외워보세요.</p>
+                                </div>
+                                <button class="bg-white text-indigo-600 py-2 px-4 rounded-lg font-bold self-start mt-4 hover:bg-indigo-50">시작하기 &rarr;</button>
+                            </div>
+
+                            <div onclick="app.startMode('quiz', '전체')" class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between h-64 transform transition hover:scale-[1.02] cursor-pointer">
+                                <div>
+                                    <div class="bg-white/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                                        <span class="text-white w-6 h-6">${icons.brain}</span>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-2">단어 퀴즈</h3>
+                                    <p class="text-emerald-100">4지 선다형 퀴즈로<br/>실력을 테스트해보세요.</p>
+                                </div>
+                                <button class="bg-white text-emerald-600 py-2 px-4 rounded-lg font-bold self-start mt-4 hover:bg-emerald-50">도전하기 &rarr;</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <span class="w-5 h-5 text-indigo-500">${icons.bookOpen}</span>
+                                주제별 학습하기
+                            </h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                ${categoryButtons}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            getCategoryFilterHTML(disabled = false) {
+                if (disabled) return '';
+                const btns = categories.map(cat => `
+                    <button onclick="app.setCategory('${cat}')"
+                        class="px-4 py-2 rounded-full text-sm font-medium transition-all
+                        ${appState.selectedCategory === cat 
+                            ? 'bg-indigo-600 text-white shadow-md' 
+                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                        ${cat}
+                    </button>
+                `).join('');
+                return `<div class="flex flex-wrap gap-2 justify-center mb-6">${btns}</div>`;
+            },
+
+            getFlashcardHTML() {
+                const words = this.getFilteredWords();
+                if (words.length === 0) return `<div class="p-10 text-center text-slate-500">이 카테고리에는 단어가 없습니다.</div>`;
+
+                const currentWord = words[appState.flashcard.currentIndex];
+                const isFlipped = appState.flashcard.isFlipped;
+
+                return `
+                    <div class="max-w-2xl mx-auto py-6">
+                        ${this.getCategoryFilterHTML()}
+                        
+                        <div class="mb-4 flex justify-between items-center text-sm text-slate-500 font-medium px-2">
+                            <span>Progress</span>
+                            <span>${appState.flashcard.currentIndex + 1} / ${words.length}</span>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="relative h-80 w-full perspective-1000 cursor-pointer group" onclick="app.toggleFlip()">
+                            <div class="relative w-full h-full duration-500 preserve-3d transition-transform ${isFlipped ? 'rotate-y-180' : ''}"
+                                 style="transform: ${isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'}">
+                                
+                                <!-- Front -->
+                                <div class="absolute w-full h-full backface-hidden bg-white rounded-3xl shadow-xl border-2 border-slate-100 flex flex-col items-center justify-center p-8">
+                                    <span class="text-sm font-bold text-indigo-500 uppercase tracking-wider mb-4 bg-indigo-50 px-3 py-1 rounded-full">${currentWord.category}</span>
+                                    <h2 class="text-5xl font-extrabold text-slate-800 mb-2 text-center">${currentWord.word}</h2>
+                                    <p class="text-slate-400 mt-8 text-sm font-medium animate-pulse">클릭해서 뒤집기</p>
+                                </div>
+
+                                <!-- Back -->
+                                <div class="absolute w-full h-full backface-hidden bg-indigo-600 rounded-3xl shadow-xl text-white flex flex-col items-center justify-center p-8"
+                                     style="transform: rotateY(180deg)">
+                                    <span class="text-sm font-medium text-indigo-200 mb-2">의미</span>
+                                    <h2 class="text-4xl font-bold text-center break-keep leading-tight">${currentWord.meaning}</h2>
+                                    <span class="text-sm font-medium text-indigo-200 mt-6">${currentWord.word}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex justify-center gap-4 mt-8">
+                            <button onclick="event.stopPropagation(); app.prevFlashcard()" class="p-3 rounded-full bg-white shadow-md hover:bg-slate-50 text-slate-600 border border-slate-200">
+                                <span class="w-6 h-6 block">${icons.chevronLeft}</span>
+                            </button>
+                            <button onclick="event.stopPropagation(); app.toggleFlip()" class="px-6 py-3 rounded-full bg-indigo-600 text-white font-bold shadow-md hover:bg-indigo-700 transition-colors flex items-center gap-2">
+                                <span class="w-4 h-4">${icons.refreshCw}</span>
+                                뒤집기
+                            </button>
+                            <button onclick="event.stopPropagation(); app.nextFlashcard()" class="p-3 rounded-full bg-white shadow-md hover:bg-slate-50 text-slate-600 border border-slate-200">
+                                <span class="w-6 h-6 block">${icons.chevronRight}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            getQuizHTML() {
+                const words = this.getFilteredWords();
+                if (words.length < 4) return `<div class="p-10 text-center text-slate-500">퀴즈를 진행하려면 최소 4개의 단어가 필요합니다.</div>`;
+
+                if (appState.quiz.isFinished) {
+                    return `
+                        <div class="max-w-lg mx-auto py-10 text-center zoom-in">
+                            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                                <div class="w-20 h-20 mx-auto text-yellow-400 mb-6">${icons.trophy}</div>
+                                <h2 class="text-3xl font-bold text-slate-800 mb-2">퀴즈 완료!</h2>
+                                <p class="text-slate-500 mb-8">당신의 최종 점수는?</p>
+                                <div class="text-5xl font-extrabold text-indigo-600 mb-8">
+                                    ${appState.quiz.score} <span class="text-2xl text-slate-400">/ ${appState.quiz.quizWords.length}</span>
+                                </div>
+                                <button onclick="app.initQuiz(); app.renderMain()" class="w-full py-4 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-colors">
+                                    다시 도전하기
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const currentWord = appState.quiz.quizWords[appState.quiz.currentQuestionIdx];
+                const progress = (appState.quiz.currentQuestionIdx / appState.quiz.quizWords.length) * 100;
+                
+                const optionsHTML = appState.quiz.options.map((option, idx) => {
+                    const isSelected = appState.quiz.selectedOption === option;
+                    const isCorrect = option === currentWord.meaning;
+                    let btnClass = "p-4 rounded-xl border-2 text-left font-medium transition-all duration-200 hover:bg-slate-50 hover:border-indigo-200 relative w-full";
+                    let iconHTML = "";
+
+                    if (appState.quiz.selectedOption) {
+                        if (isCorrect) {
+                            btnClass = "p-4 rounded-xl border-2 bg-emerald-50 border-emerald-500 text-emerald-700 font-bold shadow-sm relative w-full";
+                            iconHTML = `<span class="absolute right-4 top-4 w-5 h-5 text-emerald-600">${icons.check}</span>`;
+                        } else if (isSelected) {
+                            btnClass = "p-4 rounded-xl border-2 bg-red-50 border-red-500 text-red-700 shadow-sm opacity-60 relative w-full";
+                            iconHTML = `<span class="absolute right-4 top-4 w-5 h-5 text-red-600">${icons.x}</span>`;
+                        } else {
+                            btnClass = "p-4 rounded-xl border-2 border-slate-100 opacity-40 relative w-full";
+                        }
+                    } else {
+                        btnClass = "p-4 rounded-xl border-2 border-slate-100 hover:border-indigo-400 hover:shadow-md cursor-pointer bg-white text-slate-700 relative w-full";
+                    }
+
+                    return `
+                        <button onclick="app.handleQuizAnswer('${option}')" ${appState.quiz.selectedOption ? 'disabled' : ''} class="${btnClass}">
+                            <span class="mr-2">${String.fromCharCode(65 + idx)}.</span>
+                            ${option}
+                            ${iconHTML}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="max-w-2xl mx-auto py-6">
+                        ${this.getCategoryFilterHTML(true)}
+                        <div class="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden mt-6">
+                            <div class="h-2 bg-slate-100 w-full">
+                                <div class="h-full bg-indigo-500 transition-all duration-300" style="width: ${progress}%"></div>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-center mb-8">
+                                    <span class="text-sm font-bold text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full">Question ${appState.quiz.currentQuestionIdx + 1}</span>
+                                    <span class="text-sm font-medium text-slate-400">남은 문제: ${appState.quiz.quizWords.length - appState.quiz.currentQuestionIdx}</span>
+                                </div>
+                                <div class="text-center mb-10">
+                                    <h2 class="text-4xl font-extrabold text-slate-800 mb-2">${currentWord ? currentWord.word : ''}</h2>
+                                    <p class="text-slate-400 text-sm">이 단어의 뜻은 무엇일까요?</p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    ${optionsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            getListHTML() {
+                const words = wordData.filter(w => {
+                    const matchCategory = appState.selectedCategory === "전체" || w.category === appState.selectedCategory;
+                    const term = appState.list.searchTerm.toLowerCase();
+                    const matchSearch = w.word.toLowerCase().includes(term) || w.meaning.includes(term);
+                    return matchCategory && matchSearch;
+                });
+
+                const listItems = words.length > 0 ? words.map(item => `
+                    <div class="grid grid-cols-12 p-4 hover:bg-indigo-50/50 transition-colors items-center">
+                        <div class="col-span-2 text-center text-slate-400 text-sm">${item.id}</div>
+                        <div class="col-span-4 font-bold text-slate-800 text-lg">${item.word}</div>
+                        <div class="col-span-4 text-slate-600">${item.meaning}</div>
+                        <div class="col-span-2 text-center">
+                            <span class="px-2 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-medium">${item.category}</span>
+                        </div>
+                    </div>
+                `).join('') : `<div class="p-8 text-center text-slate-500">검색 결과가 없습니다.</div>`;
+
+                return `
+                    <div class="max-w-3xl mx-auto py-6 space-y-6">
+                        ${this.getCategoryFilterHTML()}
+                        
+                        <div class="relative">
+                            <input
+                                id="search-input"
+                                type="text"
+                                placeholder="단어 또는 뜻 검색..."
+                                value="${appState.list.searchTerm}"
+                                oninput="app.setSearchTerm(this.value)"
+                                class="w-full pl-12 pr-4 py-4 rounded-xl border border-slate-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-lg"
+                            />
+                            <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5">${icons.search}</span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="grid grid-cols-12 bg-slate-50 p-4 font-bold text-slate-500 text-sm border-b border-slate-200">
+                                <div class="col-span-2 text-center">번호</div>
+                                <div class="col-span-4">영어 단어</div>
+                                <div class="col-span-4">한국어 의미</div>
+                                <div class="col-span-2 text-center">분류</div>
+                            </div>
+                            <div class="divide-y divide-slate-100">
+                                ${listItems}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        // Initialize App
+        app.init();
+    </script>
+</body>
+</html>
